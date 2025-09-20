@@ -1,0 +1,40 @@
+<odoo>
+  <record id="consigned_res_partner_form_group_extended" model="ir.ui.view">
+    <field name="name">res.partner.consigned.group</field>
+    <field name="model">res.partner</field>
+    <field name="inherit_id" ref="base.view_partner_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//group[last()]" position="inside">
+        <group string="Consigned" name="group_consigned" groups="sale_consignment_gn.group_sale_consignment_user">
+          <field name="is_consignment_customer"/>
+          <field name="is_sub_distributor" />
+        </group>
+      </xpath>
+
+      <xpath expr="//notebook" position="inside">
+        <page string="Consigned" name="consigned_page">
+          <field name="consigned_commission_ids">
+            <list>
+              <field name="product_id"/>
+              <field name="commission_type"/>
+              <field name="commission_value"/>
+              <field name="product_qty"/>
+            </list>
+          </field>
+        </page>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="consigned_res_partner_filter" model="ir.ui.view">
+    <field name="name">res.partner.consigned.filter</field>
+    <field name="model">res.partner</field>
+    <field name="inherit_id" ref="base.view_res_partner_filter"/>
+    <field name="arch" type="xml">
+      <filter name="inactive" position="after">
+        <filter name="filter_by_is_consignment_customer" string="Es cliente consignación" domain="[('is_consignment_customer', '=', True)]"/>
+      </filter>
+    </field>
+  </record>
+
+</odoo>

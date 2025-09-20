@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Consigned Order List View -->
+    <record id="view_consigned_order_list" model="ir.ui.view">
+        <field name="name">consigned.order.list</field>
+        <field name="model">consigned.order</field>
+        <field name="arch" type="xml">
+            <list string="Consigned Orders">
+                <field name="name"/>
+                <field name="create_date" optional="hide"/>
+                <field name="partner_id"/>
+                <field name="create_uid" widget="many2one_avatar_user"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="currency_id" string="Moneda" invisible="1"/>
+                <field name="total_price" widget="monetary" sum="Total price"/>
+                <field name="settlement_date" optional="show" widget="remaining_days" invisible="state in ('done', 'cancel')" readonly="state in ['cancel', 'done']"/>
+                <field name="state" widget="badge" decoration-danger="state=='cancel'" decoration-info="state== 'pending'" decoration-muted="state == 'draft'" decoration-success="state == 'done'" decoration-warning="state not in ('draft','cancel','done','assigned')" />
+            </list>
+        </field>
+    </record>
+
+    <!-- Consigned Order Form View -->
+    <record id="view_consigned_order_form" model="ir.ui.view">
+        <field name="name">consigned.order.form</field>
+        <field name="model">consigned.order</field>
+        <field name="arch" type="xml">
+            <form string="Consigned Order">
+                <header>
+                    <button class="btn btn-primary" name="action_confirm" string="Validate" type="object" groups="sale_consignment_gn.group_sale_consignment_user" invisible="state != 'draft'"/>
+                    <button class="btn btn-primary" name="action_done" string="Done" type="object" icon="fa-check" groups="sale_consignment_gn.group_sale_consignment_user" invisible="state != 'confirmed'"/>
+                    <button class="btn btn-primary" name="%(action_report_consignment_order_form)d" string="Print Order" type="action" groups="sale_consignment_gn.group_sale_consignment_user"/>
+                    <button class="btn btn-primary" name="action_recalculate_commission" string="Recalculate Commission" type="object" groups="sale_consignment_gn.group_sale_consignment_user"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <label for="name" string="Reference"/>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="settlement_date" widget="remaining_days"/>
+                        </group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                            <field name="currency_id" string="Currency" invisible="1"/>
+                            <field name="product_pricelist_id" string="Pricelist"/>
+                        </group>
+                        <group>
+                            <field name="total_price" widget="monetary"/>
+                            <field name="total_commission_amount" widget="monetary"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Order Lines">
+                            <field name="order_line_ids" mode="list,kanban" readonly="state == 'cancel'">
+                                <form>
+                                    <div class="d-flex align-items-center" style="min-height:120px;">
+                                        <!-- Imagen del producto -->
+                                        <div class="me-3" style="width:100px; height:100px; display:flex; align-items:center; justify-content:center;">
+                                            <field name="product_id" widget="image" options="{'preview_image': 'image_128', 'img_class': 'object-fit-contain w-100 h-100'}"/>
+                                        </div>
+                                        <!-- Info del producto -->
+                                        <div class="flex-grow-1">
+                                            <div>
+                                                <strong>
+                                                    <field name="product_id"/>
+                                                </strong>
+                                            </div>
+                                            <div class="mt-2 d-flex align-items-center justify-content-between">
+                                                <span class="me-2">Quantity: </span>
+                                                <field name="quantity" widget="numeric_step"/>
+                                            </div>
+                                            <div class="mt-2 d-flex align-items-center justify-content-between">
+                                                <span class="me-2">Returned: </span>
+                                                <field name="returned_quantity" widget="numeric_step"/>
+                                            </div>
+                                            <div class="mt-3 d-flex align-items-center justify-content-between">
+                                                <span class="fw-bold">To pay</span>
+                                                <span>
+                                                    <field name="to_pay_amount" widget="monetary"/>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </form>
+                                <list editable="bottom">
+                                    <field name="product_id" />
+                                    <field name="quantity"/>
+                                    <field name="returned_quantity"/>
+                                    <field name="remaining_quantity"/>
+                                    <field name="commission_type" optional="hide"/>
+                                    <field name="commission_value" optional="hide"/>
+                                    <field name="currency_id" optional="hide"/>
+                                    <field name="commission_amount" optional="hide" widget="monetary"/>
+                                    <field name="unit_price" widget="monetary"/>
+                                    <field name="to_pay_amount" widget="monetary"/>
+                                    <field name="total_price" optional="hide"/>
+                                </list>
+                                <kanban class="o_kanban_mobile">
+                                    <field name="product_id" />
+                                    <field name="quantity"/>
+                                    <field name="returned_quantity"/>
+                                    <field name="remaining_quantity"/>
+                                    <field name="commission_type" optional="hide"/>
+                                    <control>
+                                        <create name="add_product_control" string="Add product" t-if="state == 'draft'"/>
+                                    </control>
+                                    <templates>
+                                        <t t-name="card" class="row g-0 ps-0 pe-0">
+                                            <div class="d-flex align-items-center" style="min-height:120px;">
+                                                <!-- Imagen del producto -->
+                                                <div class="me-3" style="width:100px; height:100px; display:flex; align-items:center; justify-content:center;">
+                                                    <field name="product_id" widget="image" options="{'preview_image': 'image_128', 'img_class': 'object-fit-contain w-100 h-100'}"/>
+                                                </div>
+                                                <!-- Info del producto -->
+                                                <div class="flex-grow-1 p-2">
+                                                    <div>
+                                                        <strong>
+                                                            <field name="product_id"/>
+                                                        </strong>
+                                                    </div>
+                                                    <div class="mt-2 d-flex align-items-center justify-content-between">
+                                                        <span>Quantity: </span>
+                                                        <field name="quantity"/>
+                                                    </div>
+                                                    <div class="d-flex align-items-center justify-content-between">
+                                                        <span>Returned: </span>
+                                                        <field name="returned_quantity"/>
+                                                    </div>
+                                                    <div class="mt-2 d-flex align-items-center justify-content-between">
+                                                        <span class="fw-bold">To pay</span>
+                                                        <span>
+                                                            <field name="to_pay_amount" widget="monetary"/>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </t>
+                                    </templates>
+                                </kanban>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_consigned_order_calendar" model="ir.ui.view">
+        <field name="name">consigned.order.calendar</field>
+        <field name="model">consigned.order</field>
+        <field name="arch" type="xml">
+            <calendar string="Consigned Orders" mode="month" date_start="settlement_date">
+                <field name="partner_id"/>
+                <field name="settlement_date"/>
+                <field name="state"/>
+            </calendar>
+        </field>
+    </record>
+
+    <!-- Consigned Order Action -->
+    <record id="action_consigned_order" model="ir.actions.act_window">
+        <field name="name">Consigned Orders</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">consigned.order</field>
+        <field name="view_mode">list,calendar,form</field>
+    </record>
+</odoo> 

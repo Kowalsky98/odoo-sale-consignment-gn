@@ -1,0 +1,45 @@
+<odoo>
+  <record id="sale_consignment_batch_create_order_wizard" model="ir.actions.act_window">
+    <field name="name">Batch Consignment Orders</field>
+    <field name="help" type="html">
+      <p>Create consignment orders for the selected products.</p>
+      <p>If you have multiple partners selected, the orders will be created for those partners.</p>
+      <p>Instead, you can create a consignment customer for all partners.</p>
+    </field>
+    <field name="res_model">sale.consignment.batch.create.order.wizard</field>
+    <field name="view_mode">form</field>
+    <field name="target">new</field>
+    <field name="binding_model_id" ref="base.model_res_partner"/>
+    <field name="binding_type">action</field>
+  </record>
+
+  <record id="view_sale_consignment_batch_create_order_wizard" model="ir.ui.view">
+    <field name="name">Sale Consignment Batch Create Order Wizard</field>
+    <field name="model">sale.consignment.batch.create.order.wizard</field>
+    <field name="arch" type="xml">
+      <form string="Sale Consignment Batch Create Order Wizard">
+        <sheet>
+          <h2>Create Consignment Orders</h2>
+          <p>Create consignment orders for the selected products.</p>
+          <warning>
+            <p>If you have multiple partners selected, the orders will be created for those partners.</p>
+            <p>Instead, you can create a consignment customer for all partners.</p>
+          </warning>
+          <div>
+            <label for="settlement_date" string="Settlement Date" required="true"/>
+            <field name="settlement_date" required="true"/>
+          </div>
+          <field name="product_ids" string="Products" required="true">
+            <list>
+              <field name="name" />
+            </list>
+          </field>
+          <footer>
+            <button name="action_create_orders" string="Create Order" type="object" class="btn-primary"/>
+            <button string="Cancelar" class="btn-secondary" special="cancel"/>
+          </footer>
+        </sheet>
+      </form>
+    </field>
+  </record>
+</odoo>

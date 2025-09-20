@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem name="Consignment" id="menu_sale_consignment_root" web_icon="sale_consignment_gn,static/description/icon.png" sequence="50">
+        <menuitem name="Operations" id="menu_sale_consignment_operations">
+            <menuitem name="Consigned Orders" id="menu_consigned_order" action="action_consigned_order" />
+            <menuitem name="Consignment Batch Create Order" id="menu_consignment_batch_create_order" action="sale_consignment_batch_create_order_wizard" />
+        </menuitem>
+        <menuitem name="Pending Consignments" id="menu_consigned_partner_stock" action="consigned_order_line_action" />
+        <menuitem name="Commissions" id="menu_consigned_commission" action="action_consigned_commission" />
+
+        <menuitem id="product_menu_catalog_consignment" name="Products" groups="sale_consignment_gn.group_sale_consignment_user" sequence="30">
+            <menuitem id="menu_product_template_action_consignment_view" action="product_template_action_consignment_view" sequence="10"/>
+        </menuitem>
+
+        <menuitem name="Reports" id="menu_consigned_reports" sequence="40">
+            <menuitem name="Consigned Report" id="menu_consigned_report" action="action_consigned_report_wizard" />
+        </menuitem>
+
+        <menuitem name="Configuration" id="menu_sale_consignment_config">
+        </menuitem>
+    </menuitem>
+</odoo> 

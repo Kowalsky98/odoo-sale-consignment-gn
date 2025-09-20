@@ -1,0 +1,34 @@
+<odoo>
+    <record id="view_partner_consignment_commission_create_wizard_action" model="ir.actions.act_window">
+        <field name="name">Partner Consignment Commission Create Wizard</field>
+        <field name="res_model">partner.consignment.commission.create.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="base.model_res_partner"/>
+        <field name="binding_type">action</field>
+    </record>
+
+    <record id="view_partner_consignment_commission_create_wizard_form" model="ir.ui.view">
+        <field name="name">partner.consignment.commission.create.wizard.form</field>
+        <field name="model">partner.consignment.commission.create.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Partner Consignment Commission Create Wizard">
+                <div>
+                  <p> This wizard will create a consignment commission for the selected products. </p>
+                </div>
+                <field name="lines">
+                    <list editable="bottom">
+                        <field name="product_id" string="Product" />
+                        <field name="commission_type" string="Commission Type" />
+                        <field name="commission_value" string="Commission Value" />
+                        <field name="product_qty" string="Product Quantity" />
+                    </list>
+                </field>
+                <footer>
+                    <button name="create_commission" type="object" string="Create Commission" class="btn-primary"/>
+                    <button special="cancel" type="object" string="Cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

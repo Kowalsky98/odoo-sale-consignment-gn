@@ -1,0 +1,27 @@
+<odoo>
+    <record id="view_partner_activate_consignment_wizard_form" model="ir.ui.view">
+        <field name="name">consigned.partner.activate.wizard.form</field>
+        <field name="model">consigned.partner.activate.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Activate Consignment for Partners">
+                <p>
+                    You are about to mark the selected partners as consignment customers.
+                    This will create a dedicated consignment stock location for each of them if one doesn't already exist.
+                </p>
+                <footer>
+                    <button string="Activate Consignment" name="action_activate_consignment" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_partner_activate_consignment_wizard" model="ir.actions.act_window">
+        <field name="name">Activate Consignment</field>
+        <field name="res_model">consigned.partner.activate.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="base.model_res_partner"/>
+        <field name="binding_type">action</field>
+    </record>
+</odoo> 
